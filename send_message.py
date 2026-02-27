@@ -2,7 +2,7 @@ import smtplib
 from email.mime.text import MIMEText
 
 
-def send_email(to_email: str, message: str):
+def send_email(to_email: str, message: str, subject: str):
     sender = ""
     password = ""
 
@@ -11,7 +11,7 @@ def send_email(to_email: str, message: str):
         server.starttls()
         server.login(sender, password)
         answer = MIMEText(message)
-        answer["Subject"] = 'Ответ от системы'
+        answer["Subject"] = subject
         answer['From'] = sender
         answer['To'] = to_email
         server.sendmail(sender, sender, answer.as_string())  # оправитель, кому, что
@@ -19,4 +19,5 @@ def send_email(to_email: str, message: str):
         return "ok"
     except Exception as e:
         return e
+
 
